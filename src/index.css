@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* ───────── Design tokens ───────── */
+@theme {
+  /* Paper + ink */
+  --color-paper: #faf8f3;
+  --color-paper-dark: #f1eee6;
+  --color-rule: #e7e3d9;
+  --color-ink: #1f1f1f;
+  --color-ink-soft: #55524c;
+  --color-ink-faint: #6b675f;
+
+  /* Accents — use for small details only */
+  --color-sun: #f7c948;
+  --color-sun-soft: #fdeeb8;
+  --color-mint: #8fd8b4;
+  --color-mint-soft: #d6f2e3;
+  --color-blush: #f6a8c0;
+  --color-blush-soft: #fcdce6;
+  --color-sky: #93c3f0;
+  --color-sky-soft: #d9eafb;
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-hand: "Caveat", "Bradley Hand", cursive;
+
+  /* Annotation colour — the "redline" ink designers mark up files with */
+  --color-spec: #d0393f;
+
+  /* Shadow: soft paper lift */
+  --shadow-paper: 0 1px 2px rgb(0 0 0 / 0.06), 0 6px 16px -6px rgb(0 0 0 / 0.12);
+}
+
+/* ───────── Base ───────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    /* Dot-grid sketchbook paper */
+    background-image: radial-gradient(circle, #e0dbcf 1px, transparent 1.3px);
+    background-size: 24px 24px;
+    background-position: 12px 12px;
+  }
+
+  /* The interactive canvas (DotGrid) draws the dots instead */
+  html.has-dot-canvas body {
+    background-image: none;
+  }
+
+  /* Figma-style cursor (Cursor.jsx) replaces the native pointer on mouse devices */
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* ───────── Small reusable utilities ───────── */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Big expressive headings */
+@utility headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+/* Serif italic accent word inside a heading */
+@utility accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Gentle sticker wobble on hover */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(var(--r, 0deg)); }
+  50% { transform: rotate(calc(var(--r, 0deg) + 4deg)); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-4px) rotate(var(--r, 0deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

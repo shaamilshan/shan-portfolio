@@ -1,0 +1,136 @@
+<!doctype html>
+<!--
+  Shamil V K, CV source. Edit this file, then run:  npm run cv
+  That prints it to public/Shamil-VK-CV.pdf (the file the website's CV buttons download).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shamil V K CV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      @page { size: A4; margin: 0; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      :root { --navy: #0f1d4a; --ink: #2b2f3a; --soft: #545a66; --rule: #c9ccd6; }
+      html, body { width: 210mm; height: 297mm; }
+      body {
+        font-family: Inter, system-ui, sans-serif;
+        color: var(--ink);
+        font-size: 9.6pt;
+        line-height: 1.5;
+        padding: 13mm 14mm 12mm;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      a { color: inherit; text-decoration: none; }
+      h1 { font-size: 40pt; font-weight: 900; color: var(--navy); letter-spacing: -0.02em; line-height: 1; }
+      .contact { margin-top: 3.5mm; font-size: 10pt; color: var(--soft); }
+      .contact b { color: var(--navy); font-weight: 700; }
+      .contact p + p { margin-top: 1mm; }
+      .top-rule { border: 0; border-top: 1.2px solid var(--navy); margin: 5mm 0 6mm; opacity: 0.85; }
+      .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 9mm; }
+      .cols > div:last-child { border-left: 1px solid var(--rule); padding-left: 9mm; }
+      h2 {
+        font-size: 13pt; font-weight: 800; color: var(--navy); letter-spacing: 0.01em;
+        padding-bottom: 1.6mm; border-bottom: 1.2px solid var(--navy); margin-bottom: 3.2mm;
+      }
+      section + section { margin-top: 7mm; }
+      .item + .item { margin-top: 3.6mm; padding-top: 3.6mm; border-top: 1px solid var(--rule); }
+      .title { font-weight: 700; color: var(--navy); font-size: 10pt; }
+      .meta { color: var(--soft); }
+      ul { margin: 2mm 0 0 4.2mm; }
+      li { margin-bottom: 0.6mm; }
+      .note { margin-top: 2mm; }
+      .skills p + p { margin-top: 2mm; }
+      .skills b, .langs b { color: var(--navy); }
+      .langs p + p { margin-top: 1mm; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>SHAMIL V K</h1>
+      <div class="contact">
+        <p>Calicut, Kerala, India &nbsp;|&nbsp; +91 9072374704 &nbsp;|&nbsp; <a href="mailto:shaamilshaan7@gmail.com">shaamilshaan7@gmail.com</a></p>
+        <p id="portfolio-line"><b>Portfolio:</b> <a id="portfolio-link" href="__PORTFOLIO_URL__">__PORTFOLIO_LABEL__</a></p>
+        <p><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/shaamilshan/">linkedin.com/in/shaamilshan</a></p>
+      </div>
+    </header>
+
+    <hr class="top-rule" />
+
+    <div class="cols">
+      <div>
+        <section>
+          <h2>PROFILE</h2>
+          <p>
+            Computer Science postgraduate student and design-and-technology professional with experience in graphic
+            design, UI/UX design, front-end development and freelance creative work. Combines creative problem-solving
+            with technical skills, client communication and team collaboration.
+          </p>
+        </section>
+
+        <section>
+          <h2>EXPERIENCE</h2>
+          <div class="item">
+            <p class="title">Co-Founder, UI/UX Designer &amp; Front-End Developer</p>
+            <p class="meta">Zenorix Technologies LLP | September 2024–Present</p>
+            <ul>
+              <li>Client communication and requirement gathering</li>
+              <li>UI/UX and website/application design</li>
+              <li>Front-end development</li>
+              <li>Team coordination</li>
+              <li>Product planning and project management</li>
+            </ul>
+            <p class="note">Team of 8; contributed to serving 40+ clients, including 5–6 international clients.</p>
+          </div>
+          <div class="item">
+            <p class="title">Freelance Graphic Designer <span class="meta" style="font-weight:400">| 2021–Present</span></p>
+            <p class="meta">Alongside undergraduate studies.</p>
+          </div>
+          <div class="item">
+            <p class="title">Zoople Technologies Pvt. Ltd.</p>
+            <p class="meta">MERN Stack Development Training (Course Attendance): 7 May 2024–7 August 2024</p>
+            <p class="meta" style="margin-top:1.2mm">MERN Stack Development Internship (Work Experience): 8 August 2024–9 September 2024</p>
+          </div>
+        </section>
+      </div>
+
+      <div>
+        <section>
+          <h2>EDUCATION</h2>
+          <div class="item">
+            <p class="title">MSc Computer Science (Pursuing)</p>
+            <p>St. Joseph's College (Autonomous), Devagiri, University of Calicut</p>
+            <p class="meta">2025–March 2027</p>
+          </div>
+          <div class="item">
+            <p class="title">BSc Computer Science</p>
+            <p>MAMO College, Manassery, University of Calicut</p>
+            <p class="meta">2021–2024 | 61.75%</p>
+          </div>
+          <div class="item">
+            <p class="title">Higher Secondary, Bio Science</p>
+            <p>Kerala State Board</p>
+            <p class="meta">2021 | 94%</p>
+          </div>
+        </section>
+
+        <section class="skills">
+          <h2>SKILLS</h2>
+          <p><b>UI/UX:</b> Figma, wireframing, prototyping, user flows, user journeys, design systems, responsive interfaces, dashboard design.</p>
+          <p><b>Design tools:</b> Adobe Photoshop, Adobe Illustrator, Canva.</p>
+          <p><b>Front-end:</b> HTML, CSS, JavaScript, React.js, Bootstrap, Tailwind CSS.</p>
+          <p><b>Back-end:</b> Node.js, Express.js, MongoDB, Firebase.</p>
+          <p><b>Platforms:</b> Shopify, WordPress, Elementor, Webflow, Git, GitHub.</p>
+        </section>
+
+        <section class="langs">
+          <h2>LANGUAGES</h2>
+          <p><b>Malayalam:</b> Native</p>
+          <p><b>English:</b> IELTS Academic overall 7.5</p>
+          <p><b>Hindi:</b> Intermediate</p>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
