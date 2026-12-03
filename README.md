@@ -27,7 +27,7 @@ Other scripts:
 | `npm run lint` | Lint with Oxlint |
 | `npm run cv` | Rebuild `public/Shamil-VK-CV.pdf` from `cv/cv.html`, with the live site as the portfolio link (needs Google Chrome) |
 
-Live site: https://shan-portfolio-iota.vercel.app. To point the CV at a different address: `PORTFOLIO_URL=https://your-domain npm run cv`
+Live site: https://www.shaamilshan.in. To point the CV at a different address: `PORTFOLIO_URL=https://your-domain npm run cv`
 
 ## Editing content
 
