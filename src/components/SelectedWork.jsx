@@ -3,6 +3,7 @@ import { projects } from '../data/projects'
 import ProjectVisual from './ui/ProjectVisual'
 import { TBD, DraftText } from './ui/Placeholder'
 import { SectionHeading, Tape } from './ui/Annotations'
+import { Reveal } from './ui/Reveal'
 
 const toneSoft = { sun: 'bg-sun-soft', mint: 'bg-mint-soft', blush: 'bg-blush-soft', sky: 'bg-sky-soft' }
 const pad = (n) => String(n).padStart(2, '0')
@@ -121,9 +122,9 @@ function CaseStudyCard({ project, index, flip }) {
 }
 
 /** Compact project as an editorial list row */
-function ProjectRow({ project, index }) {
+function ProjectRow({ project, index, delay = 0 }) {
   return (
-    <li className="group border-t border-dashed border-ink/30 last:border-b">
+    <Reveal as="li" delay={delay} className="group border-t border-dashed border-ink/30 last:border-b">
       <article className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-4 py-8 md:grid-cols-[4rem_1fr_13rem] md:items-start md:gap-x-10">
         <span className="accent pt-1 text-3xl leading-none text-ink-faint transition-colors group-hover:text-spec">
           {pad(index + 1)}
@@ -153,7 +154,7 @@ function ProjectRow({ project, index }) {
           className="col-span-2 shadow-paper transition-transform duration-300 md:col-span-1 md:group-hover:-rotate-2 motion-reduce:md:group-hover:rotate-0"
         />
       </article>
-    </li>
+    </Reveal>
   )
 }
 
@@ -166,22 +167,24 @@ export default function SelectedWork() {
     <section id="work" aria-labelledby="work-title" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <SectionHeading id="work-title" index="01" note="things I've worked on" title="Selected" accent="work" />
-        <p className="max-w-xs text-pretty text-ink-soft md:pb-3 md:text-right">
+        <Reveal as="p" delay={0.3} y={16} className="max-w-xs text-pretty text-ink-soft md:pb-3 md:text-right">
           A few products and websites, from first idea to working interface.
-        </p>
+        </Reveal>
       </div>
 
       {/* Case studies — stacked wide cards, alternating sides */}
       {caseStudies.length > 0 && (
         <div className="mt-16">
-          <div className="mb-10 flex items-center gap-3">
+          <Reveal className="mb-10 flex items-center gap-3" y={12}>
             <h3 className="font-hand text-2xl text-ink-soft">case studies</h3>
             <span className="label-mono rounded-full bg-sun-soft px-2 py-0.5 text-[10px]">{pad(caseStudies.length)}</span>
             <span aria-hidden className="h-px flex-1 bg-ink/15" />
-          </div>
+          </Reveal>
           <div className="space-y-14 md:space-y-16">
             {caseStudies.map((p, i) => (
-              <CaseStudyCard key={p.slug} project={p} index={i} flip={i % 2 === 1} />
+              <Reveal key={p.slug} x={i % 2 === 1 ? 60 : -60} y={20} duration={0.9}>
+                <CaseStudyCard project={p} index={i} flip={i % 2 === 1} />
+              </Reveal>
             ))}
           </div>
         </div>
@@ -190,13 +193,13 @@ export default function SelectedWork() {
       {/* More work — compact rows */}
       {rest.length > 0 && (
         <div className="mt-24">
-          <div className="mb-2 flex items-center gap-3">
+          <Reveal className="mb-2 flex items-center gap-3" y={12}>
             <h3 className="font-hand text-2xl text-ink-soft">more from the sketchbook</h3>
             <span aria-hidden className="h-px flex-1 bg-ink/15" />
-          </div>
+          </Reveal>
           <ol>
             {rest.map((p, i) => (
-              <ProjectRow key={p.slug} project={p} index={caseStudies.length + i} />
+              <ProjectRow key={p.slug} project={p} index={caseStudies.length + i} delay={i * 0.08} />
             ))}
           </ol>
         </div>

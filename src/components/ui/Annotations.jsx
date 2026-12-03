@@ -1,3 +1,6 @@
+import { motion } from 'motion/react'
+import { EASE, VIEWPORT } from './motion'
+
 /**
  * "Design handoff" annotation pieces — the marks a designer leaves on a file:
  * tape, hand-drawn circles, measurement lines, swatches and component labels.
@@ -135,27 +138,51 @@ export function ComponentTag({ name, className = '' }) {
  *   01 — handwritten note
  *   Big title with an *accent* word
  */
+const fade = (delay, offset = 20, axis = 'y') => ({
+  hidden: { opacity: 0, [axis]: offset },
+  show: { opacity: 1, [axis]: 0, transition: { duration: 0.75, delay, ease: EASE } },
+})
+
 export function SectionHeading({ index, note, title, accent, id, className = '', size = 'lg' }) {
   const sizes = {
     lg: 'text-6xl sm:text-7xl md:text-8xl',
     md: 'text-5xl sm:text-6xl md:text-7xl',
   }
+  // Animates in when scrolled to: the note line draws out, then the title rises and the accent word follows
   return (
-    <div className={className}>
+    <motion.div className={className} initial="hidden" whileInView="show" viewport={VIEWPORT}>
       <p className="flex items-center gap-3">
-        {index && <span className="label-mono text-ink">{index}</span>}
-        {index && <span aria-hidden className="h-px w-8 bg-ink" />}
-        {note && <span className="font-hand text-2xl leading-none text-ink-soft">{note}</span>}
+        {index && (
+          <motion.span className="label-mono text-ink" variants={fade(0)}>
+            {index}
+          </motion.span>
+        )}
+        {index && (
+          <motion.span
+            aria-hidden
+            className="h-px w-8 origin-left bg-ink"
+            variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.5, delay: 0.1, ease: EASE } } }}
+          />
+        )}
+        {note && (
+          <motion.span className="font-hand text-2xl leading-none text-ink-soft" variants={fade(0.2, -10, 'x')}>
+            {note}
+          </motion.span>
+        )}
       </p>
       <h2 id={id} className={`headline mt-3 ${sizes[size]}`}>
-        {title}
+        <motion.span className="inline-block" variants={fade(0.15, 40)}>
+          {title}
+        </motion.span>
         {accent && (
           <>
             {' '}
-            <span className="accent">{accent}</span>
+            <motion.span className="accent inline-block" variants={fade(0.35, 40)}>
+              {accent}
+            </motion.span>
           </>
         )}
       </h2>
-    </div>
+    </motion.div>
   )
 }

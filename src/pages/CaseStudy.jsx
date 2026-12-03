@@ -4,35 +4,42 @@ import { projects } from '../data/projects'
 import ProjectVisual from '../components/ui/ProjectVisual'
 import { TBD, DraftText } from '../components/ui/Placeholder'
 import { Tape } from '../components/ui/Annotations'
+import { Reveal, Stagger, StaggerItem } from '../components/ui/Reveal'
 import NotFound from './NotFound'
 
 const toneSoft = { sun: 'bg-sun-soft', mint: 'bg-mint-soft', blush: 'bg-blush-soft', sky: 'bg-sky-soft' }
 const pad = (n) => String(n).padStart(2, '0')
 
 /** Coloured note block for the header meta (role, year…) */
+const popIn = {
+  hidden: { opacity: 0, y: 16, scale: 0.9 },
+  show: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 320, damping: 20 } },
+}
+
 function MetaNote({ label, children, tone, rotate }) {
   return (
-    <div
+    <StaggerItem
+      variants={popIn}
       style={{ '--r': `${rotate}deg` }}
       className={`rotate-(--r) rounded-md px-3.5 py-3 shadow-paper ring-1 ring-ink/10 ${toneSoft[tone]}`}
     >
       <dt className="label-mono text-[10px] text-ink-soft">{label}</dt>
       <dd className="mt-1 text-sm font-semibold leading-snug">{children}</dd>
-    </div>
+    </StaggerItem>
   )
 }
 
 /** Numbered editorial section: label column on the left, content on the right */
 function Section({ n, title, children }) {
   return (
-    <section className="grid gap-4 border-t border-dashed border-ink/30 py-10 md:grid-cols-12 md:gap-10 md:py-14">
+    <Reveal as="section" y={40} className="grid gap-4 border-t border-dashed border-ink/30 py-10 md:grid-cols-12 md:gap-10 md:py-14">
       <div className="md:col-span-4">
         <p className="accent text-2xl leading-none text-spec">{pad(n)}</p>
         <h2 className="headline mt-2 text-3xl sm:text-4xl">{title}</h2>
       </div>
       {/* Top padding = number height + gap, so content starts level with the heading, not the number */}
       <div className="md:col-span-8 md:pt-[2.1rem]">{children}</div>
-    </section>
+    </Reveal>
   )
 }
 
@@ -64,14 +71,20 @@ function Gallery({ images, name, tone }) {
   return (
     <div className={`grid items-start gap-x-6 gap-y-8 ${images.length > 1 ? 'sm:grid-cols-2' : ''}`}>
       {images.map((img, i) => (
-        <figure key={img.src ?? `${img.caption}-${i}`} className={img.mobile ? 'text-center sm:col-span-2' : ''}>
+        <Reveal
+          as="figure"
+          key={img.src ?? `${img.caption}-${i}`}
+          delay={(i % 2) * 0.12}
+          y={32}
+          className={img.mobile ? 'text-center sm:col-span-2' : ''}
+        >
           {img.mobile && img.src ? (
             <PhoneFrame src={img.src} alt={`${img.caption ?? name}, mobile screenshot`} />
           ) : (
             <ProjectVisual image={img.src} name={img.caption ?? name} tone={tone} className="shadow-paper" />
           )}
           {img.caption && <figcaption className="font-hand mt-2 text-lg text-ink-soft">{img.caption}</figcaption>}
-        </figure>
+        </Reveal>
       ))}
     </div>
   )
@@ -116,17 +129,17 @@ function Block({ block, project }) {
 
   if (block.items)
     return (
-      <ol className="grid gap-4 sm:grid-cols-2">
+      <Stagger as="ol" gap={0.08} className="grid gap-4 sm:grid-cols-2">
         {block.items.map((item, i) => (
-          <li key={item.title} className="rounded-lg bg-[#fffdf8] p-5 shadow-paper ring-1 ring-ink/10">
+          <StaggerItem as="li" key={item.title} className="rounded-lg bg-[#fffdf8] p-5 shadow-paper ring-1 ring-ink/10">
             <span className="accent text-xl text-spec">{pad(i + 1)}</span>
             <h4 className="mt-1 text-lg font-bold leading-snug">{item.title}</h4>
             <p className="mt-2 text-pretty leading-relaxed text-ink-soft">
               <DraftText text={item.text} />
             </p>
-          </li>
+          </StaggerItem>
         ))}
-      </ol>
+      </Stagger>
     )
 
   if (block.note)
@@ -163,11 +176,11 @@ function Block({ block, project }) {
   if (block.phones)
     return (
       <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3">
-        {block.phones.map((p) => (
-          <figure key={p.src} className="text-center">
+        {block.phones.map((p, i) => (
+          <Reveal as="figure" key={p.src} delay={i * 0.12} y={40} className="text-center">
             <PhoneFrame src={p.src} alt={`${p.caption}, mobile screenshot`} />
             {p.caption && <figcaption className="font-hand mt-2 text-lg text-ink-soft">{p.caption}</figcaption>}
-          </figure>
+          </Reveal>
         ))}
       </div>
     )
@@ -219,7 +232,7 @@ export default function CaseStudy() {
   const sections = (cs.sections ?? []).filter((sec) => sec.blocks?.length)
 
   return (
-    <article className="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:px-8 md:pt-14">
+    <article key={project.slug} className="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:px-8 md:pt-14">
       <Link
         to="/#work"
         className="label-mono inline-flex min-h-10 items-center gap-1.5 text-ink-soft transition-colors hover:text-ink"
@@ -229,7 +242,7 @@ export default function CaseStudy() {
 
       {/* ── Intro ── */}
       <header className="mt-6 grid gap-10 md:grid-cols-12 md:items-end">
-        <div className="md:col-span-7">
+        <Reveal className="md:col-span-7" y={30}>
           <p className="flex items-center gap-3">
             <span className="label-mono">Case study</span>
             <span aria-hidden className="h-px w-8 bg-ink" />
@@ -246,9 +259,9 @@ export default function CaseStudy() {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
 
-        <dl className="grid grid-cols-2 gap-3 md:col-span-5">
+        <Stagger as="dl" gap={0.08} delay={0.25} className="grid grid-cols-2 gap-3 md:col-span-5">
           <MetaNote label="Role" tone="sun" rotate={-1.5}>
             {project.role ?? <TBD>Your role</TBD>}
           </MetaNote>
@@ -267,14 +280,14 @@ export default function CaseStudy() {
               <span className="font-normal text-ink-faint">Not public</span>
             )}
           </MetaNote>
-        </dl>
+        </Stagger>
       </header>
 
       {/* ── Lead image ── */}
-      <div className="relative mt-12 md:mt-16">
+      <Reveal className="relative mt-12 md:mt-16" y={50} delay={0.35} duration={0.9}>
         <Tape tone={project.tone} rotate={-4} className="absolute -top-2.5 left-10 z-10 w-28" />
         <ProjectVisual image={project.image} name={project.name} tone={project.tone} className="shadow-paper" />
-      </div>
+      </Reveal>
 
       {/* ── Sections ── */}
       <div className="mt-16">

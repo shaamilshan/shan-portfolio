@@ -36,6 +36,12 @@
 
 /* ───────── Base ───────── */
 @layer base {
+  html,
+  body {
+    /* Side-sliding reveal animations must never create sideways scrolling ("clip" keeps sticky working) */
+    overflow-x: clip;
+  }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;

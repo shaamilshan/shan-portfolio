@@ -53,7 +53,8 @@ export default function CollaboratorCursor({ containerRef }) {
     }
 
     const run = async () => {
-      await sleep(900)
+      // Wait for the hero entrance animation to finish before joining
+      await sleep(2200)
       let i = 0
       while (!cancelled) {
         const step = STEPS[i % STEPS.length]

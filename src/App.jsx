@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router-dom'
+import { MotionConfig } from 'motion/react'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollManager from './components/ScrollManager'
@@ -10,7 +11,8 @@ import NotFound from './pages/NotFound'
 
 export default function App() {
   return (
-    <>
+    // reducedMotion="user": no movement for people who turn on reduced motion in their OS
+    <MotionConfig reducedMotion="user">
       <a
         href="#main"
         className="label-mono sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-sun focus:px-3 focus:py-2"
@@ -29,6 +31,6 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
-    </>
+    </MotionConfig>
   )
 }

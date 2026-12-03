@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import { contact } from '../data/contact'
 import { TBD } from './ui/Placeholder'
+import { motion } from 'motion/react'
 import { SectionHeading, Tape } from './ui/Annotations'
+import { Reveal } from './ui/Reveal'
+import { VIEWPORT } from './ui/motion'
 
 const YEAR = new Date().getFullYear()
 
@@ -93,7 +96,7 @@ export default function Contact() {
       <SectionHeading id="contact-title" index="03" note="have something in mind?" title="Let's" accent="talk." />
 
       {/* Postcard */}
-      <div className="relative mt-14 md:-rotate-1">
+      <Reveal className="relative mt-14 md:-rotate-1" y={60} rotate={-2} duration={1}>
         <Tape tone="mint" rotate={-12} className="absolute -left-4 -top-2 z-10 w-24" />
         <Tape tone="blush" rotate={14} className="absolute -right-4 -top-2 z-10 hidden w-24 sm:block" />
 
@@ -109,8 +112,23 @@ export default function Contact() {
           {/* Address side */}
           <div className="relative min-w-0 border-t border-dashed border-ink/30 p-6 sm:p-10 md:border-l md:border-t-0">
             <div className="flex items-start justify-between gap-4">
-              <Postmark />
-              <Stamp />
+              {/* Postmark gets "stamped" on, then the stamp lands */}
+              <motion.div
+                initial={{ opacity: 0, scale: 1.6 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={VIEWPORT}
+                transition={{ type: 'spring', stiffness: 500, damping: 22, delay: 0.7 }}
+              >
+                <Postmark />
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: -30, rotate: 18 }}
+                whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+                viewport={VIEWPORT}
+                transition={{ type: 'spring', stiffness: 300, damping: 14, delay: 0.5 }}
+              >
+                <Stamp />
+              </motion.div>
             </div>
 
             <ul className="mt-6 space-y-2">
@@ -165,7 +183,7 @@ export default function Contact() {
             </ul>
           </div>
         </article>
-      </div>
+      </Reveal>
     </section>
   )
 }
